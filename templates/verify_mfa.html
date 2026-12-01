@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><title>Verify MFA</title></head>
+<body>
+  <h1>Enter your 6-digit authenticator code</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% endwith %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <label>Code: <input type="text" name="totp_code" required></label><br>
+    <button type="submit">Verify</button>
+  </form>
+</body>
+</html>

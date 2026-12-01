@@ -1,0 +1,12 @@
+# Local database (contains test accounts, salts, TOTP secrets) - never commit
+instance/
+*.db
+
+# Secrets / environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

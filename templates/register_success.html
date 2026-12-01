@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+<head><title>Scan this QR code</title></head>
+<body>
+  <h1>Set up your authenticator app</h1>
+  <p>Scan this QR code with Google Authenticator, Authy, etc:</p>
+  <img src="data:image/png;base64,{{ qr_b64 }}" alt="TOTP QR code">
+  <p>Or enter this secret manually: <code>{{ totp_secret }}</code></p>
+  <a href="{{ url_for('login') }}">Continue to login</a>
+</body>
+</html>

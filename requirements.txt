@@ -1,0 +1,7 @@
+Flask
+Flask-WTF
+Flask-Limiter
+bcrypt
+pyotp
+qrcode[pil]
+cryptography

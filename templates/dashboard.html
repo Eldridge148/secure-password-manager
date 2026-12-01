@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><title>Vault</title></head>
+<body>
+  <h1>Welcome, {{ session['username'] }}</h1>
+  <a href="{{ url_for('logout') }}">Log out</a>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<ul>{% for m in messages %}<li><strong>{{ m }}</strong></li>{% endfor %}</ul>{% endif %}
+  {% endwith %}
+
+  <h2>Add a credential</h2>
+  <form method="post" action="{{ url_for('add_entry') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <label>Site / label: <input type="text" name="site_name" required></label><br>
+    <label>Password / secret: <input type="text" name="secret" required></label><br>
+    <button type="submit">Encrypt &amp; save</button>
+  </form>
+
+  <h2>Your vault entries</h2>
+  <ul>
+    {% for entry in entries %}
+      <li>
+        {{ entry['site_name'] }}
+        <form method="post" action="{{ url_for('reveal', entry_id=entry['id']) }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button type="submit">Reveal</button>
+        </form>
+        {% if revealed_id == entry['id'] %}
+          &rarr; <code>{{ revealed_secret }}</code>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No entries yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
